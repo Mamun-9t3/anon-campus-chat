@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnonCampus — Anonymous College Conversations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <h1>🎓 AnonCampus</h1>
+      <p class="tagline">Speak freely. Stay anonymous.</p>
+      <div id="connection-status" class="status-connected">● Connected</div>
+    </header>
+
+    <!-- Room List View -->
+    <section id="room-list-view">
+      <div class="create-room">
+        <h2>Start a Conversation</h2>
+        <form id="create-room-form">
+          <input
+            type="text"
+            id="room-topic"
+            placeholder="Enter a topic (e.g. Finals week stress)"
+            maxlength="100"
+            required
+          />
+          <select id="room-category">
+            <option value="General">General</option>
+            <option value="Academics">Academics</option>
+            <option value="Campus Life">Campus Life</option>
+            <option value="Advice">Advice</option>
+            <option value="Rants">Rants</option>
+            <option value="Fun">Fun</option>
+          </select>
+          <button type="submit">Create Room</button>
+        </form>
+      </div>
+
+      <div class="room-filters">
+        <button class="filter-btn active" data-filter="All">All</button>
+        <button class="filter-btn" data-filter="General">General</button>
+        <button class="filter-btn" data-filter="Academics">Academics</button>
+        <button class="filter-btn" data-filter="Campus Life">Campus Life</button>
+        <button class="filter-btn" data-filter="Advice">Advice</button>
+        <button class="filter-btn" data-filter="Rants">Rants</button>
+        <button class="filter-btn" data-filter="Fun">Fun</button>
+      </div>
+
+      <div id="rooms-container">
+        <p class="empty-state">Connecting to server...</p>
+      </div>
+    </section>
+
+    <!-- Chat View -->
+    <section id="chat-view" class="hidden">
+      <div class="chat-header">
+        <button id="back-btn">&larr; Back</button>
+        <div class="chat-info">
+          <h2 id="chat-topic"></h2>
+          <span id="chat-category" class="category-badge"></span>
+        </div>
+      </div>
+
+      <div id="messages-container"></div>
+
+      <form id="send-message-form">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Type your anonymous message..."
+          maxlength="500"
+          required
+        />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
